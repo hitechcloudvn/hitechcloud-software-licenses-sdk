@@ -1,6 +1,6 @@
 # HiTechCloud Software Licenses — Java SDK
 
-Maven coordinates: `vn.hitechcloud:hitechcloud-software-licenses:0.1.0` (Java 17+).
+Maven coordinates: `vn.hitechcloud:hitechcloud-software-licenses:0.2.1` (Java 17+).
 
 ```java
 SoftwareLicensesClient client = ClientOptions.builder()
