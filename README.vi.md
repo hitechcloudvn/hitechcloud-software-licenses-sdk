@@ -7,7 +7,7 @@
 
 Quản lý bản quyền phần mềm mua tại HiTechCloud (cPanel, DirectAdmin, Plesk, CloudLinux, Imunify360, LiteSpeed, JetBackup, Softaculous, Microsoft) qua User API: trạng thái, chi tiết, khoá bản quyền.
 
-Bộ SDK chính thức cho **HiTechCloud Software Licenses** bằng 8 ngôn ngữ: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust. Gồm 13 endpoint trong 3 nhóm, sinh từ cùng một manifest nên mọi ngôn ngữ hoạt động giống nhau.
+Bộ SDK chính thức cho **HiTechCloud Software Licenses** bằng 11 ngôn ngữ: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart. Gồm 13 endpoint trong 3 nhóm, sinh từ cùng một manifest nên mọi ngôn ngữ hoạt động giống nhau.
 
 | | |
 |---|---|
@@ -29,24 +29,27 @@ Mọi tuỳ chọn đều truyền được vào hàm tạo client. Mỗi yêu c
 
 ## Cài đặt
 
-Gói được build và đính kèm trong từng [GitHub release](https://github.com/hitechcloudvn/hitechcloud-software-licenses-sdk/releases); gói PHP có trên Packagist, crate Rust có trên crates.io; việc đăng lên npm, PyPI, Maven Central, NuGet, RubyGems đã chuẩn bị sẵn và sẽ bật khi có token registry.
+Gói được build và đính kèm trong từng [GitHub release](https://github.com/hitechcloudvn/hitechcloud-software-licenses-sdk/releases); gói PHP có trên Packagist, crate Rust có trên crates.io, gói Kotlin có trên GitHub Packages, gói Swift dùng thẳng qua tag git; việc đăng lên npm, PyPI, Maven Central, NuGet, RubyGems, pub.dev đã chuẩn bị sẵn và sẽ bật khi có tài khoản/token registry.
 
 | Ngôn ngữ | Cài đặt |
 |---|---|
-| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-software-licenses-sdk/releases/download/v0.1.0/hitechcloud-software-licenses-0.1.0.tgz` |
-| Python 3.10+ | `pip install "hitechcloud-software-licenses @ git+https://github.com/hitechcloudvn/hitechcloud-software-licenses-sdk@v0.1.0#subdirectory=python"` |
-| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-software-licenses-sdk/go@v0.1.0` |
+| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-software-licenses-sdk/releases/download/v0.2.0/hitechcloud-software-licenses-0.2.0.tgz` |
+| Python 3.10+ | `pip install "hitechcloud-software-licenses @ git+https://github.com/hitechcloudvn/hitechcloud-software-licenses-sdk@v0.2.0#subdirectory=python"` |
+| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-software-licenses-sdk/go@v0.2.0` |
 | PHP 8.1+ | `composer require hitechcloud/software-licenses-sdk` ([Packagist](https://packagist.org/packages/hitechcloud/software-licenses-sdk)) |
-| Java 17+ | tải `hitechcloud-software-licenses-0.1.0.jar` trong release (Maven `vn.hitechcloud:hitechcloud-software-licenses:0.1.0` khi đã đăng) |
-| C# / .NET 8 | tải `HiTechCloud.SoftwareLicenses.0.1.0.nupkg` trong release (`dotnet add package HiTechCloud.SoftwareLicenses` khi đã đăng) |
-| Ruby 3.1+ | `gem "hitechcloud-software-licenses", git: "https://github.com/hitechcloudvn/hitechcloud-software-licenses-sdk", tag: "v0.1.0", glob: "ruby/*.gemspec"` |
+| Java 17+ | tải `hitechcloud-software-licenses-0.2.0.jar` trong release (Maven `vn.hitechcloud:hitechcloud-software-licenses:0.2.0` khi đã đăng) |
+| C# / .NET 8 | tải `HiTechCloud.SoftwareLicenses.0.2.0.nupkg` trong release (`dotnet add package HiTechCloud.SoftwareLicenses` khi đã đăng) |
+| Ruby 3.1+ | `gem "hitechcloud-software-licenses", git: "https://github.com/hitechcloudvn/hitechcloud-software-licenses-sdk", tag: "v0.2.0", glob: "ruby/*.gemspec"` |
 | Rust (stable) | `cargo add hitechcloud-software-licenses` ([crates.io](https://crates.io/crates/hitechcloud-software-licenses)) |
+| Kotlin (JVM 8+, Android) | `implementation("vn.hitechcloud:hitechcloud-software-licenses-kotlin:0.2.0")` từ GitHub Packages ([cấu hình](kotlin/README.md#install); Maven Central khi đã đăng) |
+| Swift 5.9+ (iOS 15+, macOS 12+, Linux) | `.package(url: "https://github.com/hitechcloudvn/hitechcloud-software-licenses-sdk.git", from: "0.2.0")`, product `HiTechCloudSoftwareLicenses` |
+| Dart 3.3+ / Flutter | `hitechcloud_software_licenses: {git: {url: https://github.com/hitechcloudvn/hitechcloud-software-licenses-sdk.git, path: dart, ref: v0.2.0}}` (`dart pub add hitechcloud_software_licenses` khi đã lên pub.dev) |
 
 Ví dụ nhanh cho từng ngôn ngữ có trong [README.md](README.md#quick-start) và thư mục `examples/` của mỗi ngôn ngữ.
 
 ## Sản phẩm
 
-Lọc dịch vụ theo sản phẩm bằng `servicesByProduct(key)` (TypeScript), `services_by_product(key)` (Python) hoặc `ServicesByProduct(ctx, key)` (Go); hàm gọi `GET /service` và giữ các dịch vụ có `category_url` thuộc sản phẩm.
+Lọc dịch vụ theo sản phẩm bằng `servicesByProduct(key)` (TypeScript), `services_by_product(key)` (Python), `ServicesByProduct(ctx, key)` (Go) hoặc `servicesByProduct(key)` (Kotlin, Swift, Dart); hàm gọi `GET /service` và giữ các dịch vụ có `category_url` thuộc sản phẩm.
 
 | Khoá | Sản phẩm | Danh mục trên cổng |
 |---|---|---|
