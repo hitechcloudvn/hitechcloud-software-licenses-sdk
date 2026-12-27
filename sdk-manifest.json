@@ -1,0 +1,351 @@
+{
+  "key": "software-licenses",
+  "title": "HiTechCloud Software Licenses",
+  "summary_en": "Manage software licences bought from HiTechCloud (cPanel, DirectAdmin, Plesk, CloudLinux, Imunify360, LiteSpeed, JetBackup, Softaculous, Microsoft) through the User API: licence status, details and keys.",
+  "summary_vi": "Quản lý bản quyền phần mềm mua tại HiTechCloud (cPanel, DirectAdmin, Plesk, CloudLinux, Imunify360, LiteSpeed, JetBackup, Softaculous, Microsoft) qua User API: trạng thái, chi tiết, khoá bản quyền.",
+  "products": [
+    "/cloudlinux-license",
+    "/cpanel-whm",
+    "/dich-vu-developer-module-hostbill-whmcs-chuyen-nghiep",
+    "/directadmin-license",
+    "/hitechcloud-x-microsoft",
+    "/imunify360-license",
+    "/jetbackup-license",
+    "/litespeed-enterprise",
+    "/plesk-obsidian-license",
+    "/softaculous-license"
+  ],
+  "portal": "https://my.hitechcloud.vn",
+  "docs": "https://developers.hitechcloud.vn/user-api",
+  "base_url": "https://api.hitechcloud.vn/api",
+  "env_prefix": "HITECHCLOUD",
+  "env_url": "HITECHCLOUD_API_URL",
+  "env_key": "HITECHCLOUD_TOKEN",
+  "env_secret": "HITECHCLOUD_SECRET",
+  "auth": {
+    "type": "bearer",
+    "key_hint": "hbuat_... personal access token or JWT"
+  },
+  "idempotency_header": null,
+  "error_format": "{\"error\": [\"<code>\"]}",
+  "user_api_group": true,
+  "catalog": [
+    {
+      "key": "cpanel",
+      "title": "cPanel/WHM",
+      "page": "/cpanel-whm",
+      "categories": [
+        "cpanel-whm"
+      ]
+    },
+    {
+      "key": "directadmin",
+      "title": "DirectAdmin",
+      "page": "/directadmin-license",
+      "categories": [
+        "directadmin-license"
+      ]
+    },
+    {
+      "key": "plesk",
+      "title": "Plesk",
+      "page": "/plesk-obsidian-license",
+      "categories": [
+        "plesk-obsidian"
+      ]
+    },
+    {
+      "key": "cloudlinux",
+      "title": "CloudLinux",
+      "page": "/cloudlinux-license",
+      "categories": [
+        "cloudlinux-license"
+      ]
+    },
+    {
+      "key": "jetbackup",
+      "title": "JetBackup",
+      "page": "/jetbackup-license",
+      "categories": [
+        "jetbackup"
+      ]
+    },
+    {
+      "key": "imunify360",
+      "title": "Imunify360",
+      "page": "/imunify360-license",
+      "categories": [
+        "imunify360"
+      ]
+    },
+    {
+      "key": "litespeed",
+      "title": "LiteSpeed Enterprise",
+      "page": "/litespeed-enterprise",
+      "categories": [
+        "litespeed"
+      ]
+    },
+    {
+      "key": "softaculous",
+      "title": "Softaculous",
+      "page": "/softaculous-license",
+      "categories": [
+        "softaculous"
+      ]
+    },
+    {
+      "key": "kaspersky",
+      "title": "Kaspersky",
+      "page": "/hitechcloud-x-microsoft",
+      "categories": [
+        "phan-mem-kaspersky",
+        "kaspersky"
+      ]
+    },
+    {
+      "key": "microsoft",
+      "title": "Microsoft",
+      "page": "/hitechcloud-x-microsoft",
+      "categories": [
+        "microsoft-365",
+        "microsoft-copilot",
+        "microsoft-dynamics-365",
+        "microsoft-power-platform",
+        "microsoft-security",
+        "microsoft-teams",
+        "microsoft-spla",
+        "microsoft-volume-licensing",
+        "microsoft-applications",
+        "microsoft-windows",
+        "microsoft-nonprofit",
+        "microsoft-azure"
+      ]
+    },
+    {
+      "key": "hostbill-whmcs-module",
+      "title": "Module HostBill and WHMCS",
+      "page": "/dich-vu-developer-module-hostbill-whmcs-chuyen-nghiep",
+      "categories": [
+        "module-hostbill"
+      ]
+    }
+  ],
+  "catalog_list_endpoint": {
+    "group": "services",
+    "id": "service",
+    "items_key": "services",
+    "category_field": "category_url"
+  },
+  "endpoints": [
+    {
+      "id": "service",
+      "group": "services",
+      "method": "GET",
+      "path": "/service",
+      "summary_en": "List services",
+      "summary_vi": "List services",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceDetails",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}",
+      "summary_en": "Service details",
+      "summary_vi": "Service details",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceMethods",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}/methods",
+      "summary_en": "List service methods",
+      "summary_vi": "List service methods",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceCancel",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/cancel",
+      "summary_en": "Cancel Service",
+      "summary_vi": "Cancel Service",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "immediate",
+          "type": "string",
+          "required": false,
+          "description": "set to <code>false</code> to terminate service at the end of billing date, <code>true</code> - terminate immediately"
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "required": false,
+          "description": "Reason for this request"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    },
+    {
+      "id": "serviceGetLabel",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}/label",
+      "summary_en": "Service label",
+      "summary_vi": "Service label",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceSetLabel",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/label",
+      "summary_en": "Change service label",
+      "summary_vi": "Change service label",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "New label"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "serviceRenew",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/renew",
+      "summary_en": "Manual Service Renew",
+      "summary_vi": "Manual Service Renew",
+      "query": [],
+      "body": "json",
+      "body_fields": [],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": true
+    },
+    {
+      "id": "serviceCycle",
+      "group": "services",
+      "method": "GET",
+      "path": "/service/{id}/cycle",
+      "summary_en": "List Billing Cycle",
+      "summary_vi": "List Billing Cycle",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "serviceCycleSet",
+      "group": "services",
+      "method": "POST",
+      "path": "/service/{id}/cycle",
+      "summary_en": "Change Billing Cycle",
+      "summary_vi": "Change Billing Cycle",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "cycle",
+          "type": "string",
+          "required": false,
+          "description": "New billing cycle"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "dangerous": false
+    },
+    {
+      "id": "details",
+      "group": "openProviderLicenses",
+      "method": "GET",
+      "path": "/service/{id}/openproviderlicenses/details",
+      "summary_en": "License Details",
+      "summary_vi": "License Details",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "key",
+      "group": "openProviderLicenses",
+      "method": "GET",
+      "path": "/service/{id}/openproviderlicenses/key",
+      "summary_en": "License Key",
+      "summary_vi": "License Key",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "status",
+      "group": "softwareLicensing",
+      "method": "GET",
+      "path": "/service/{id}/licensing/status",
+      "summary_en": "License Status",
+      "summary_vi": "License Status",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    },
+    {
+      "id": "details2",
+      "group": "softwareLicensing",
+      "method": "GET",
+      "path": "/service/{id}/licensing/details",
+      "summary_en": "License Details",
+      "summary_vi": "License Details",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "dangerous": false
+    }
+  ]
+}
