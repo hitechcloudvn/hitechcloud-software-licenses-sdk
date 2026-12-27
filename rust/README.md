@@ -4,7 +4,7 @@ Official Rust SDK for HiTechCloud Software Licenses. Async (Tokio + reqwest with
 
 ```toml
 [dependencies]
-hitechcloud-software-licenses = { git = "https://github.com/hitechcloudvn/hitechcloud-software-licenses-sdk" }
+hitechcloud-software-licenses = "0.1"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 
