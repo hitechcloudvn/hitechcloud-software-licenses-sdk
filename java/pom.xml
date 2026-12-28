@@ -6,7 +6,7 @@
 
   <groupId>vn.hitechcloud</groupId>
   <artifactId>hitechcloud-software-licenses</artifactId>
-  <version>0.2.1</version>
+  <version>0.3.0</version>
   <packaging>jar</packaging>
 
   <name>HiTechCloud Software Licenses Java SDK</name>

@@ -1,5 +1,5 @@
 // Example: credentials come from HITECHCLOUD_TOKEN.
-// Run from your own project with the dependency vn.hitechcloud:hitechcloud-software-licenses-kotlin:0.2.1.
+// Run from your own project with the dependency vn.hitechcloud:hitechcloud-software-licenses-kotlin:0.3.0.
 package vn.hitechcloud.kotlin.softwarelicenses.examples
 
 import kotlinx.coroutines.runBlocking
