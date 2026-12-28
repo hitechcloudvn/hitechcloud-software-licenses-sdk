@@ -1,7 +1,7 @@
 # HiTechCloud Software Licenses — Kotlin SDK
 
 Kotlin client for JVM 8+ and Android (minSdk 21+): coroutines (`suspend` functions), `kotlinx.serialization` JSON, OkHttp.
-Coordinates: `vn.hitechcloud:hitechcloud-software-licenses-kotlin:0.2.1`, package `vn.hitechcloud.kotlin.softwarelicenses`.
+Coordinates: `vn.hitechcloud:hitechcloud-software-licenses-kotlin:0.3.0`, package `vn.hitechcloud.kotlin.softwarelicenses`.
 
 ## Install
 
@@ -20,11 +20,11 @@ repositories {
 }
 
 dependencies {
-    implementation("vn.hitechcloud:hitechcloud-software-licenses-kotlin:0.2.1")
+    implementation("vn.hitechcloud:hitechcloud-software-licenses-kotlin:0.3.0")
 }
 ```
 
-Maven Central (once publishing is switched on): `implementation("vn.hitechcloud:hitechcloud-software-licenses-kotlin:0.2.1")` with `mavenCentral()` only. Each [GitHub release](https://github.com/hitechcloudvn/hitechcloud-software-licenses-sdk/releases) also carries the jar.
+Maven Central (once publishing is switched on): `implementation("vn.hitechcloud:hitechcloud-software-licenses-kotlin:0.3.0")` with `mavenCentral()` only. Each [GitHub release](https://github.com/hitechcloudvn/hitechcloud-software-licenses-sdk/releases) also carries the jar.
 
 ## Quick start
 
