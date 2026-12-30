@@ -14,7 +14,6 @@ Download: [PowerPoint](hitechcloud-software-licenses-sdk-en.pptx) · [PDF](hitec
 | --- | --- |
 | The key is copied from the portal into a setup script | The setup script asks the API for the key |
 | An expired licence is noticed when the panel locks | A daily check lists licences and due dates |
-| Each language in the company needs its own client code | One manifest generates 11 clients with the same groups and behaviour |
 | Timeouts and rate limits are handled differently in every script | 30 s timeout, up to 3 retries and typed errors in every language |
 
 ## Licence data and lifecycle

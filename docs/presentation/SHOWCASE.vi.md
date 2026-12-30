@@ -14,7 +14,6 @@ Tải về: [PowerPoint](hitechcloud-software-licenses-sdk-vi.pptx) · [PDF](hit
 | --- | --- |
 | Khoá được chép từ cổng vào script cài đặt | Script cài đặt tự hỏi API để lấy khoá |
 | Chỉ biết bản quyền hết hạn khi control panel bị khoá | Kiểm tra hằng ngày liệt kê bản quyền và ngày đến hạn |
-| Mỗi ngôn ngữ trong công ty lại phải viết một client riêng | Một manifest sinh ra 11 client cùng nhóm hàm, cùng cách hoạt động |
 | Mỗi script xử lý hết giờ và giới hạn tần suất một kiểu | Hết giờ sau 30 giây, thử lại tối đa 3 lần, lỗi có kiểu ở mọi ngôn ngữ |
 
 ## Dữ liệu bản quyền và vòng đời
